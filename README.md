@@ -10,7 +10,7 @@
 # 🌿 ManSathi
 ### *Accessible Mental Health Support — For Every Student, In Every City*
 
-**[🚀 View Live Prototype](https://mansathi-prototype.vercel.app/)** &nbsp;|&nbsp; **[📂 Source Code](#)** &nbsp;|&nbsp; **[👤 Author](#-author)**
+**[🚀 View Live Prototype](https://mansathi-prototype.vercel.app/)**
 
 ---
 
@@ -148,12 +148,6 @@ Stigma of walking in     →   Completely private & online
 
 ---
 
-## 👨‍💻 Author
-
-<div align="center">
-
-**Gurdarshan Singh**
-*Roll Number: 102303217*
 
 Built with 💚 to make mental health support a right — not a privilege.
 
