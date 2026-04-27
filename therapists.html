@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Therapist | ManSathi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --forest: #1a3a2a;
+    --sage: #4a7c59;
+    --mint: #7db99a;
+    --warm-white: #fefcf7;
+    --text-muted: #6b7c6e;
+    --amber: #c8843a;
+  }
+  body {
+    background-color: var(--warm-white);
+    color: var(--forest);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  /* Background Elements */
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.6;
+  }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.15; z-index: -1; }
+  .blob-1 { width: 500px; height: 500px; background: #7db99a; top: -100px; left: -100px; }
+  .blob-2 { width: 400px; height: 400px; background: #c8843a; bottom: -50px; right: -50px; }
+
+  /* Header */
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 64px; backdrop-filter: blur(20px);
+    background: rgba(254,252,247,0.7); border-bottom: 1px solid rgba(74,124,89,0.12);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 36px; height: 36px; background: linear-gradient(135deg, var(--sage), var(--forest)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--forest); }
+  .logo-text span { color: var(--sage); }
+  nav a { text-decoration: none; color: var(--forest); margin-left: 24px; font-weight: 500; font-size: 14px; transition: 0.2s; }
+  nav a:hover { color: var(--sage); }
+
+  /* Page Header & Filters */
+  .page-header { padding: 60px 64px 30px; text-align: center; }
+  .page-header h1 { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 16px; }
+  .page-header p { color: var(--text-muted); font-size: 18px; max-width: 600px; margin: 0 auto; }
+  
+  .filters {
+    display: flex; justify-content: center; gap: 16px; padding: 0 64px 40px; flex-wrap: wrap;
+  }
+  .filter-select {
+    padding: 12px 20px; border-radius: 100px; border: 1px solid rgba(74,124,89,0.2);
+    background: rgba(255,255,255,0.6); backdrop-filter: blur(10px);
+    font-family: inherit; font-size: 15px; color: var(--forest); outline: none;
+    cursor: pointer; transition: 0.2s;
+  }
+  .filter-select:hover { border-color: var(--sage); }
+
+  /* Therapist Grid */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 32px; padding: 0 64px 100px; max-width: 1200px; margin: 0 auto;
+  }
+  .card {
+    background: rgba(255,255,255,0.7); backdrop-filter: blur(20px);
+    border: 1px solid rgba(74,124,89,0.15); border-radius: 20px;
+    padding: 32px 24px; transition: transform 0.3s, box-shadow 0.3s;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .card:hover {
+    transform: translateY(-5px); box-shadow: 0 16px 40px rgba(26,58,42,0.08);
+    border-color: rgba(74,124,89,0.3);
+  }
+  
+  .avatar {
+    width: 96px; height: 96px; border-radius: 50%; margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--mint), var(--sage));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; color: white; font-family: 'Playfair Display', serif;
+  }
+  
+  .verified-badge {
+    background: rgba(125,185,154,0.2); color: var(--sage); font-size: 12px;
+    font-weight: 700; padding: 4px 12px; border-radius: 100px; margin-bottom: 12px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  .card h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 4px; }
+  .credentials { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; font-weight: 500; }
+  
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+  .tag { background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.05); font-size: 12px; padding: 4px 10px; border-radius: 6px; color: var(--forest); }
+  
+  .btn-book {
+    width: 100%; padding: 14px; border-radius: 100px; font-weight: 600;
+    text-decoration: none; font-size: 14px; transition: 0.3s;
+  }
+  .btn-free {
+    background: var(--forest); color: white; margin-bottom: 12px; display: block;
+  }
+  .btn-free:hover { background: #0f241a; }
+  .btn-outline {
+    background: transparent; border: 1px solid var(--sage); color: var(--sage); display: block;
+  }
+  .btn-outline:hover { background: rgba(74,124,89,0.08); }
+
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<header>
+  <a class="logo" href="index.html">
+    <div class="logo-mark">🌿</div>
+    <span class="logo-text">Man<span>Sathi</span></span>
+  </a>
+  <nav>
+    <a href="pricing.html">Pricing</a>
+    <a href="index.html">← Back</a>
+  </nav>
+</header>
+
+<div class="page-header">
+  <h1>Find Your Perfect Match</h1>
+  <p>Filter verified, licensed professionals by language and specialty. Build a lasting bond with our Continuous Care protocol.</p>
+</div>
+
+<div class="filters">
+  <select class="filter-select">
+    <option>All Languages</option>
+    <option>Punjabi</option>
+    <option>Hindi</option>
+    <option>English</option>
+  </select>
+  <select class="filter-select">
+    <option>All Specialties</option>
+    <option>Academic Pressure</option>
+    <option>Anxiety & Stress</option>
+    <option>Career Transitions</option>
+  </select>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="avatar">AK</div>
+    <div class="verified-badge">✓ Verified License</div>
+    <h3>Dr. Amanpreet Kaur</h3>
+    <div class="credentials">Clinical Psychologist, M.Phil</div>
+    <div class="tags">
+      <span class="tag">Punjabi</span>
+      <span class="tag">Hindi</span>
+      <span class="tag">English</span>
+      <span class="tag">Academic Stress</span>
+    </div>
+    <a href="#" class="btn-book btn-free">Book Free 15-min Call</a>
+    <a href="#" class="btn-book btn-outline">View Full Profile</a>
+  </div>
+
+  <div class="card">
+    <div class="avatar">RS</div>
+    <div class="verified-badge">✓ Verified License</div>
+    <h3>Rohan Sharma</h3>
+    <div class="credentials">Counseling Psychologist, MA</div>
+    <div class="tags">
+      <span class="tag">Hindi</span>
+      <span class="tag">English</span>
+      <span class="tag">Anxiety</span>
+      <span class="tag">Career Pressure</span>
+    </div>
+    <a href="#" class="btn-book btn-free">Book Free 15-min Call</a>
+    <a href="#" class="btn-book btn-outline">View Full Profile</a>
+  </div>
+
+  <div class="card">
+    <div class="avatar">SJ</div>
+    <div class="verified-badge">✓ Verified License</div>
+    <h3>Simran Joshi</h3>
+    <div class="credentials">Licensed Therapist, MSW</div>
+    <div class="tags">
+      <span class="tag">English</span>
+      <span class="tag">Hindi</span>
+      <span class="tag">Low Mood</span>
+      <span class="tag">Relationships</span>
+    </div>
+    <a href="#" class="btn-book btn-free">Book Free 15-min Call</a>
+    <a href="#" class="btn-book btn-outline">View Full Profile</a>
+  </div>
+</div>
+
+</body>
+</html>

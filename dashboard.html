@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | ManSathi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --forest: #1a3a2a;
+    --sage: #4a7c59;
+    --mint: #7db99a;
+    --warm-white: #fefcf7;
+    --text-muted: #6b7c6e;
+    --amber: #c8843a;
+  }
+  body {
+    background-color: var(--warm-white);
+    color: var(--forest);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  /* Background Elements */
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.6;
+  }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.15; z-index: -1; }
+  .blob-1 { width: 500px; height: 500px; background: #7db99a; top: -100px; left: -100px; }
+  .blob-2 { width: 400px; height: 400px; background: #c8843a; bottom: -50px; right: -50px; }
+
+  /* Dashboard Header */
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px; backdrop-filter: blur(20px);
+    background: rgba(254,252,247,0.8); border-bottom: 1px solid rgba(74,124,89,0.12);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 32px; height: 32px; background: linear-gradient(135deg, var(--sage), var(--forest)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--forest); }
+  .logo-text span { color: var(--sage); }
+  
+  .user-profile { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 14px; }
+  .avatar-small { width: 40px; height: 40px; background: var(--mint); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+
+  /* Main Dashboard Layout */
+  .dashboard-container {
+    max-width: 1200px; margin: 40px auto; padding: 0 24px;
+    display: grid; grid-template-columns: 2fr 1fr; gap: 32px;
+  }
+
+  /* Glassmorphism Cards */
+  .panel {
+    background: rgba(255,255,255,0.7); backdrop-filter: blur(20px);
+    border: 1px solid rgba(74,124,89,0.15); border-radius: 24px;
+    padding: 32px; box-shadow: 0 12px 40px rgba(26,58,42,0.05);
+  }
+  .panel h2 { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 24px; border-bottom: 1px solid rgba(74,124,89,0.1); padding-bottom: 12px; }
+
+  /* Next Session Card */
+  .session-card {
+    background: linear-gradient(135deg, rgba(74,124,89,0.05), rgba(125,185,154,0.1));
+    border: 1px solid rgba(74,124,89,0.2); border-radius: 16px;
+    padding: 24px; display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px;
+  }
+  .session-info h3 { font-size: 18px; margin-bottom: 4px; }
+  .session-info p { color: var(--text-muted); font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  
+  .btn-join {
+    background: var(--forest); color: white; text-decoration: none;
+    padding: 12px 24px; border-radius: 100px; font-weight: 600; font-size: 14px;
+    transition: 0.3s; box-shadow: 0 4px 12px rgba(26,58,42,0.2);
+  }
+  .btn-join:hover { background: #0f241a; transform: translateY(-2px); }
+
+  /* Progress Bar (Gamification) */
+  .milestone-tracker { margin-top: 20px; }
+  .progress-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+  .progress-bar { width: 100%; height: 12px; background: rgba(74,124,89,0.1); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 60%; background: linear-gradient(90deg, var(--sage), var(--mint)); border-radius: 100px; }
+  .reward-text { font-size: 13px; color: var(--text-muted); margin-top: 12px; text-align: right; }
+
+  /* Quick Actions Grid */
+  .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .action-btn {
+    background: white; border: 1px solid rgba(74,124,89,0.15); border-radius: 16px;
+    padding: 20px; text-align: center; text-decoration: none; color: var(--forest);
+    font-weight: 500; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .action-btn:hover { border-color: var(--sage); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,58,42,0.08); }
+  .action-icon { font-size: 28px; }
+
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<header>
+  <a class="logo" href="index.html">
+    <div class="logo-mark">🌿</div>
+    <span class="logo-text">Man<span>Sathi</span></span>
+  </a>
+  <div class="user-profile">
+    <span>Welcome back, Student</span>
+    <div class="avatar-small">S</div>
+  </div>
+</header>
+
+<div class="dashboard-container">
+  <div class="main-column">
+    <div class="panel" style="margin-bottom: 32px;">
+      <h2>Your Continuous Care Plan</h2>
+      
+      <div class="session-card">
+        <div class="session-info">
+          <h3>Dr. Amanpreet Kaur</h3>
+          <p>📅 Thursday, April 30, 2026 • 🕔 5:00 PM</p>
+          <p>🗣️ Session Language: Punjabi</p>
+        </div>
+        <a href="video.html" class="btn-join">Join Video Call</a>
+      </div>
+      
+      <a href="therapists.html" style="color: var(--sage); font-weight: 500; text-decoration: none; font-size: 14px;">+ Book another session with Dr. Kaur</a>
+    </div>
+
+    <div class="panel">
+      <h2>Wellness Milestones</h2>
+      <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 24px;">Complete your therapy goals to unlock free premium app subscriptions.</p>
+      
+      <div class="milestone-tracker">
+        <div class="progress-header">
+          <span>Current Streak: 3 Sessions</span>
+          <span>Goal: 5 Sessions</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="reward-text">🎁 2 more sessions to unlock 1 month of Premium!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-column">
+    <div class="panel">
+      <h2>Quick Access</h2>
+      <div class="actions-grid">
+        <a href="#" class="action-btn">
+          <span class="action-icon">📝</span>
+          Journal
+        </a>
+        <a href="forum.html" class="action-btn">
+          <span class="action-icon">💬</span>
+          Forums
+        </a>
+        <a href="#" class="action-btn">
+          <span class="action-icon">⚙️</span>
+          Settings
+        </a>
+        <a href="index.html" class="action-btn">
+          <span class="action-icon">🚪</span>
+          Logout
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

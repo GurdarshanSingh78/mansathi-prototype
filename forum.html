@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Forum | ManSathi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --forest: #1a3a2a;
+    --sage: #4a7c59;
+    --mint: #7db99a;
+    --warm-white: #fefcf7;
+    --text-muted: #6b7c6e;
+    --amber: #c8843a;
+  }
+  body {
+    background-color: var(--warm-white);
+    color: var(--forest);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Background Elements */
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.6;
+  }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.15; z-index: -1; }
+  .blob-1 { width: 400px; height: 400px; background: #7db99a; top: 10%; left: -50px; }
+  .blob-2 { width: 300px; height: 300px; background: #c8843a; bottom: 10%; right: -50px; }
+
+  /* Header */
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 48px; backdrop-filter: blur(20px);
+    background: rgba(254,252,247,0.8); border-bottom: 1px solid rgba(74,124,89,0.12);
+    z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 32px; height: 32px; background: linear-gradient(135deg, var(--sage), var(--forest)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--forest); }
+  .logo-text span { color: var(--sage); }
+  .nav-links a { color: var(--forest); text-decoration: none; font-weight: 500; font-size: 14px; margin-left: 20px; }
+
+  /* Forum Layout */
+  .forum-container {
+    flex: 1; display: grid; grid-template-columns: 280px 1fr;
+    max-width: 1200px; margin: 0 auto; width: 100%; padding: 32px 24px; gap: 32px;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: rgba(255,255,255,0.6); backdrop-filter: blur(10px);
+    border: 1px solid rgba(74,124,89,0.15); border-radius: 20px;
+    padding: 24px; height: fit-content;
+  }
+  .sidebar h3 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 16px; border-bottom: 1px solid rgba(74,124,89,0.1); padding-bottom: 8px; }
+  
+  .topic-list { list-style: none; }
+  .topic-list li { margin-bottom: 8px; }
+  .topic-link {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; text-decoration: none; color: var(--text-muted);
+    border-radius: 8px; font-size: 14px; transition: 0.2s; font-weight: 500;
+  }
+  .topic-link:hover, .topic-link.active { background: rgba(74,124,89,0.1); color: var(--forest); }
+  .badge-count { background: white; padding: 2px 8px; border-radius: 100px; font-size: 12px; border: 1px solid rgba(74,124,89,0.1); }
+
+  /* Main Feed */
+  .feed { display: flex; flex-direction: column; gap: 24px; }
+  
+  /* Create Post Box */
+  .create-post {
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+    border: 1px solid rgba(74,124,89,0.2); border-radius: 20px; padding: 24px;
+    box-shadow: 0 12px 32px rgba(26,58,42,0.05);
+  }
+  .create-post textarea {
+    width: 100%; border: none; background: transparent; resize: none; outline: none;
+    font-family: inherit; font-size: 16px; color: var(--forest); min-height: 80px;
+  }
+  .create-post textarea::placeholder { color: #94a3b8; }
+  .post-actions {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(74,124,89,0.1);
+  }
+  .anonymous-toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .btn-post {
+    background: var(--sage); color: white; border: none; padding: 10px 24px;
+    border-radius: 100px; font-weight: 600; font-family: inherit; cursor: pointer; transition: 0.2s;
+  }
+  .btn-post:hover { background: var(--forest); }
+
+  /* Post Cards */
+  .post-card {
+    background: rgba(255,255,255,0.7); backdrop-filter: blur(20px);
+    border: 1px solid rgba(74,124,89,0.15); border-radius: 20px; padding: 24px;
+  }
+  .post-header { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  .post-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .author-name { font-weight: 600; font-size: 15px; }
+  .post-time { font-size: 12px; color: var(--text-muted); }
+  
+  .post-content { font-size: 15px; line-height: 1.6; margin-bottom: 16px; }
+  
+  .post-footer { display: flex; gap: 16px; }
+  .action-btn { background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .action-btn:hover { color: var(--sage); }
+
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<header>
+  <a class="logo" href="index.html">
+    <div class="logo-mark">🌿</div>
+    <span class="logo-text">Man<span>Sathi</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="dashboard.html">← Back to Dashboard</a>
+  </div>
+</header>
+
+<div class="forum-container">
+  
+  <aside class="sidebar">
+    <h3>Topics</h3>
+    <ul class="topic-list">
+      <li><a href="#" class="topic-link active">All Discussions <span class="badge-count">142</span></a></li>
+      <li><a href="#" class="topic-link">Academic Pressure <span class="badge-count">56</span></a></li>
+      <li><a href="#" class="topic-link">Anxiety & Stress <span class="badge-count">43</span></a></li>
+      <li><a href="#" class="topic-link">Career Transitions <span class="badge-count">28</span></a></li>
+      <li><a href="#" class="topic-link">Finding Motivation <span class="badge-count">15</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="feed">
+    
+    <div class="create-post">
+      <textarea placeholder="Share what's on your mind... This is a safe space."></textarea>
+      <div class="post-actions">
+        <label class="anonymous-toggle">
+          <input type="checkbox" checked>
+          Post Anonymously
+        </label>
+        <button class="btn-post">Share</button>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-author">
+          <div class="author-avatar">👻</div>
+          <div>
+            <div class="author-name">Anonymous Student</div>
+            <div class="post-time">2 hours ago in Academic Pressure</div>
+          </div>
+        </div>
+      </div>
+      <div class="post-content">
+        I have my mid-semester tests coming up and I am feeling completely overwhelmed. Has anyone else struggled with keeping up with both exam prep and major project submissions? I feel like I'm falling behind everywhere.
+      </div>
+      <div class="post-footer">
+        <button class="action-btn">🤍 12 Hugs</button>
+        <button class="action-btn">💬 4 Replies</button>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-author">
+          <div class="author-avatar" style="background: var(--mint); color: white;">A</div>
+          <div>
+            <div class="author-name">Aman</div>
+            <div class="post-time">5 hours ago in Career Transitions</div>
+          </div>
+        </div>
+      </div>
+      <div class="post-content">
+        Just had my first 15-minute compatibility call with Dr. Sharma. For the first time, I felt like someone actually listened to my worries about placements. If you are on the fence about trying therapy, just book the free call. It helps.
+      </div>
+      <div class="post-footer">
+        <button class="action-btn">🤍 34 Hugs</button>
+        <button class="action-btn">💬 2 Replies</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

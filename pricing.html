@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing | ManSathi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --forest: #1a3a2a;
+    --sage: #4a7c59;
+    --mint: #7db99a;
+    --warm-white: #fefcf7;
+    --text-muted: #6b7c6e;
+  }
+  body {
+    background-color: var(--warm-white);
+    color: var(--forest);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  /* Background Elements */
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.6;
+  }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.15; z-index: -1; }
+  .blob-1 { width: 500px; height: 500px; background: #7db99a; top: -100px; right: -100px; }
+  .blob-2 { width: 400px; height: 400px; background: #c8843a; bottom: -50px; left: -50px; }
+
+  /* Header */
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 64px; backdrop-filter: blur(20px);
+    background: rgba(254,252,247,0.7); border-bottom: 1px solid rgba(74,124,89,0.12);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 36px; height: 36px; background: linear-gradient(135deg, var(--sage), var(--forest)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--forest); }
+  .logo-text span { color: var(--sage); }
+  nav a { text-decoration: none; color: var(--forest); margin-left: 24px; font-weight: 500; font-size: 14px; }
+  .nav-home { border-bottom: 2px solid transparent; transition: 0.2s; }
+  .nav-home:hover { border-bottom: 2px solid var(--sage); }
+
+  /* Pricing Section */
+  .pricing-header { text-align: center; padding: 100px 24px 60px; }
+  .pricing-header h1 { font-family: 'Playfair Display', serif; font-size: 48px; margin-bottom: 16px; }
+  .pricing-header p { color: var(--text-muted); font-size: 18px; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+  .pricing-cards {
+    display: flex; justify-content: center; gap: 32px; padding: 0 24px 100px; flex-wrap: wrap;
+  }
+  .card {
+    background: rgba(255,255,255,0.8); backdrop-filter: blur(20px);
+    border: 1px solid rgba(74,124,89,0.2); border-radius: 24px;
+    padding: 48px 40px; width: 380px; position: relative;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.05); transition: transform 0.3s;
+  }
+  .card:hover { transform: translateY(-5px); }
+  
+  .badge {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    background: var(--sage); color: white; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
+  }
+
+  .card h2 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 8px; }
+  .price { font-size: 42px; font-weight: 700; color: var(--forest); margin-bottom: 24px; }
+  .price span { font-size: 18px; color: var(--text-muted); font-weight: 400; }
+  
+  ul { list-style: none; margin-bottom: 40px; }
+  ul li { margin-bottom: 16px; font-size: 15px; display: flex; align-items: flex-start; gap: 12px; color: var(--forest); }
+  ul li::before { content: '✓'; color: var(--sage); font-weight: bold; }
+
+  .btn {
+    display: block; width: 100%; text-align: center; padding: 16px;
+    border-radius: 100px; font-weight: 600; text-decoration: none; transition: 0.3s;
+  }
+  .btn-outline { border: 2px solid var(--sage); color: var(--sage); }
+  .btn-outline:hover { background: var(--sage); color: white; }
+  .btn-fill { background: var(--forest); color: white; }
+  .btn-fill:hover { background: #0f241a; }
+
+  .guarantee { text-align: center; padding-bottom: 60px; font-size: 15px; color: var(--text-muted); }
+  .guarantee strong { color: var(--forest); }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<header>
+  <a class="logo" href="index.html">
+    <div class="logo-mark">🌿</div>
+    <span class="logo-text">Man<span>Sathi</span></span>
+  </a>
+  <nav>
+    <a href="index.html" class="nav-home">← Back to Home</a>
+  </nav>
+</header>
+
+<div class="pricing-header">
+  <h1>Simple, Accessible Pricing</h1>
+  <p>High-quality mental health support should not be a luxury. Choose a plan that fits your needs without breaking the bank.</p>
+</div>
+
+<div class="pricing-cards">
+  <div class="card">
+    <h2>Compatibility Call</h2>
+    <div class="price">₹0 <span>/ first 15 mins</span></div>
+    <ul>
+      <li>15-minute introductory video call</li>
+      <li>Match with a verified therapist</li>
+      <li>Discuss your primary concerns</li>
+      <li>No credit card required</li>
+    </ul>
+    <a href="#" class="btn btn-outline">Book Free Call</a>
+  </div>
+
+  <div class="card" style="border: 2px solid var(--sage);">
+    <div class="badge">MOST POPULAR</div>
+    <h2>Continuous Care</h2>
+    <div class="price">₹450 <span>/ session</span></div>
+    <ul>
+      <li>Full 50-minute therapy session</li>
+      <li>Book the exact same therapist every time</li>
+      <li>Regional language support</li>
+      <li>Access to moderated community forums</li>
+    </ul>
+    <a href="#" class="btn btn-fill">Start Therapy</a>
+  </div>
+</div>
+
+<div class="guarantee">
+  🛡️ <strong>Zero-Risk Guarantee:</strong> 100% money-back guarantee on your first paid session if you do not feel heard or satisfied.
+</div>
+
+</body>
+</html>

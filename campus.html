@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Universities | ManSathi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --forest: #1a3a2a;
+    --sage: #4a7c59;
+    --mint: #7db99a;
+    --warm-white: #fefcf7;
+    --text-muted: #6b7c6e;
+    --corporate-blue: #1e3a5f;
+  }
+  body {
+    background-color: var(--warm-white);
+    color: var(--forest);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  /* Background Elements */
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.6;
+  }
+  .blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.15; z-index: -1; }
+  .blob-1 { width: 500px; height: 500px; background: var(--corporate-blue); top: -100px; left: -100px; }
+  .blob-2 { width: 400px; height: 400px; background: var(--mint); bottom: -50px; right: -50px; }
+
+  /* Header */
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 64px; backdrop-filter: blur(20px);
+    background: rgba(254,252,247,0.8); border-bottom: 1px solid rgba(74,124,89,0.12);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 36px; height: 36px; background: linear-gradient(135deg, var(--sage), var(--forest)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--forest); }
+  .logo-text span { color: var(--sage); }
+  .badge-b2b { background: rgba(30,58,95,0.1); color: var(--corporate-blue); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-left: 8px; letter-spacing: 0.5px; }
+
+  nav a { text-decoration: none; color: var(--forest); margin-left: 24px; font-weight: 500; font-size: 14px; transition: 0.2s; }
+  nav a:hover { color: var(--sage); }
+
+  /* B2B Hero */
+  .hero-b2b {
+    padding: 100px 64px 80px; text-align: center; max-width: 1000px; margin: 0 auto;
+  }
+  .hero-b2b h1 { font-family: 'Playfair Display', serif; font-size: 56px; margin-bottom: 24px; color: var(--corporate-blue); line-height: 1.1; }
+  .hero-b2b p { font-size: 20px; color: var(--text-muted); margin-bottom: 40px; line-height: 1.6; max-width: 700px; margin-left: auto; margin-right: auto; }
+  
+  .btn-corporate {
+    background: var(--corporate-blue); color: white; text-decoration: none;
+    padding: 18px 40px; border-radius: 100px; font-weight: 600; font-size: 16px;
+    transition: 0.3s; display: inline-block; box-shadow: 0 8px 24px rgba(30,58,95,0.3);
+  }
+  .btn-corporate:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(30,58,95,0.4); }
+
+  /* Data Strip */
+  .stats-strip {
+    display: flex; justify-content: center; gap: 64px; padding: 40px 64px;
+    border-top: 1px solid rgba(74,124,89,0.1); border-bottom: 1px solid rgba(74,124,89,0.1);
+    background: rgba(255,255,255,0.4); flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-number { font-size: 42px; font-weight: 700; color: var(--corporate-blue); font-family: 'Playfair Display', serif; }
+  .stat-label { font-size: 14px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-top: 8px; }
+
+  /* Value Proposition Grid */
+  .value-props { padding: 80px 64px; max-width: 1200px; margin: 0 auto; }
+  .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 60px; color: var(--corporate-blue); }
+  
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  .b2b-card {
+    background: rgba(255,255,255,0.8); backdrop-filter: blur(20px);
+    border: 1px solid rgba(30,58,95,0.1); border-radius: 24px; padding: 40px;
+  }
+  .b2b-icon { font-size: 32px; margin-bottom: 20px; }
+  .b2b-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 16px; color: var(--corporate-blue); }
+  .b2b-card p { color: var(--text-muted); font-size: 16px; line-height: 1.6; }
+
+  /* Contact Form Area */
+  .contact-section {
+    background: linear-gradient(135deg, var(--corporate-blue), #112238);
+    padding: 80px 64px; color: white; text-align: center; margin-top: 40px;
+  }
+  .contact-section h2 { font-family: 'Playfair Display', serif; font-size: 40px; margin-bottom: 16px; }
+  .contact-section p { color: rgba(255,255,255,0.7); margin-bottom: 40px; }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<header>
+  <a class="logo" href="index.html">
+    <div class="logo-mark">🌿</div>
+    <span class="logo-text">Man<span>Sathi</span></span>
+    <span class="badge-b2b">FOR CAMPUS</span>
+  </a>
+  <nav>
+    <a href="index.html">← Back to Main Site</a>
+    <a href="#" class="btn-corporate" style="padding: 10px 24px; margin-left: 20px;">Request Demo</a>
+  </nav>
+</header>
+
+<div class="hero-b2b">
+  <h1>Scale your campus mental health support seamlessly.</h1>
+  <p>University wellness centers are overwhelmed. ManSathi provides a secure, HIPAA/DPDP-compliant teletherapy extension to handle student volume without breaking your budget.</p>
+  <a href="#contact" class="btn-corporate">Schedule a Pilot Program</a>
+</div>
+
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-number">76%</div>
+    <div class="stat-label">Students facing academic stress</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">8+</div>
+    <div class="stat-label">Regional Languages Supported</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">0</div>
+    <div class="stat-label">Waitlist Time</div>
+  </div>
+</div>
+
+<div class="value-props">
+  <h2 class="section-title">Why partner with ManSathi?</h2>
+  <div class="grid">
+    <div class="b2b-card">
+      <div class="b2b-icon">📊</div>
+      <h3>Relieve Internal Counselors</h3>
+      <p>Campus counselors are often booked weeks in advance. ManSathi acts as an immediate overflow valve, ensuring no student is left waiting for critical mental health support during peak exam seasons.</p>
+    </div>
+    <div class="b2b-card">
+      <div class="b2b-icon">🛡️</div>
+      <h3>Strict Legal Compliance</h3>
+      <p>We take liability seriously. Our platform strictly adheres to the Mental Healthcare Act, 2017. All video API infrastructure features end-to-end encryption to protect student privacy.</p>
+    </div>
+    <div class="b2b-card">
+      <div class="b2b-icon">💰</div>
+      <h3>Subsidized Campus Pricing</h3>
+      <p>Deploy our "Zero-Risk" continuous care model across your entire student body through highly discounted B2B Campus Care Subscriptions. Pay only for active utilization.</p>
+    </div>
+    <div class="b2b-card">
+      <div class="b2b-icon">📈</div>
+      <h3>Anonymized Analytics</h3>
+      <p>Receive monthly aggregated reports on campus mental health trends, peak stress periods, and primary stressors (e.g., academic vs. career anxiety) to better inform your internal policies.</p>
+    </div>
+  </div>
+</div>
+
+<div id="contact" class="contact-section">
+  <h2>Ready to support your students?</h2>
+  <p>Contact our B2B partnership team to set up a free 3-month pilot program for your university.</p>
+  <a href="mailto:partnerships@mansathi.in" style="background: white; color: var(--corporate-blue); padding: 16px 36px; border-radius: 100px; text-decoration: none; font-weight: 600; display: inline-block;">Email Partnerships Team</a>
+</div>
+
+</body>
+</html>
