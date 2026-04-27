@@ -109,30 +109,6 @@ open index.html
 
 ---
 
-## 🗺️ Project Architecture
-
-```
-mansathi/
-│
-├── index.html              # Landing page & hero section
-├── booking.html            # Therapist discovery & booking flow
-├── video-room.html         # Live Jitsi Meet session room
-├── university-portal.html  # B2B campus wellness dashboard
-│
-├── css/
-│   ├── main.css            # Global styles & glassmorphism theme
-│   ├── animations.css      # Keyframe animations
-│   └── responsive.css      # Mobile-first breakpoints
-│
-├── js/
-│   ├── booking.js          # Booking logic & UI interactions
-│   └── video.js            # Jitsi Meet API integration
-│
-└── assets/
-    └── ...                 # Icons, illustrations, images
-```
-
----
 
 ## 🔮 Roadmap & Future Scope
 
